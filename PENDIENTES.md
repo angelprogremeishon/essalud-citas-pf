@@ -1,29 +1,29 @@
 # Pendientes – Proyecto Final
 
-Estado al 03/12/2026. Todo lo demás de la rúbrica está terminado (backend, frontend, pruebas, evidencias e informe).
+Estado al 09/12/2026. El sistema está desplegado y los entregables (informe, presentación y guion) están actualizados.
 
-## 1. Despliegue (lo hace Angel)
+## Hecho
 
-- [ ] Desplegar la base de datos MySQL, el back-end (Docker) y el front-end (sitio estático).
-  El procedimiento está en la sección 3.9.2 del informe.
-- [ ] Actualizar `CORS_ALLOWED_ORIGINS` con la URL final del front-end.
-- [ ] Hacer la prueba de humo: iniciar sesión, consultar disponibilidad, registrar y anular una cita.
+- [x] Despliegue: MySQL 8.4 en Aiven, back-end Docker en Render y front-end en Vercel (despliegue continuo desde GitHub).
+- [x] `CORS_ALLOWED_ORIGINS` actualizado con la URL del front-end.
+- [x] Prueba de humo del 09/12/2026 (login 200 con JWT, CORS 200, Swagger 200, UI en producción).
+- [x] URLs cargadas en el informe (tabla "URLs del despliegue"), la presentación (diapositiva 14) y el guion.
+- [x] Evidencias del despliegue en `evidencias/despliegue/` e incorporadas al informe (3.9.2).
 
-## 2. Informe: URLs del despliegue
+URLs: front-end https://essalud-citas.vercel.app · API https://essalud-citas.onrender.com/api · Swagger https://essalud-citas.onrender.com/swagger-ui.html
 
-En `informe/ProyectoFinal_EsSalud.docx`, la tabla "URLs del despliegue" tiene 3 celdas resaltadas en amarillo con el texto "URL por registrar":
+## Pendiente
 
-- [ ] Front-end (aplicación Angular)
-- [ ] Back-end (API REST, base `/api`)
-- [ ] Swagger (`/swagger-ui.html`)
+### 1. Informe: índice y PDF
 
-Opción: pasarle las URLs a Claude para que las cargue en `informe/work/c2b.py` y regenere el informe con `python -X utf8 build.py`.
-
-## 3. Informe: índice y PDF
-
-- [ ] Abrir el `.docx` en Word, hacer clic derecho sobre el índice, elegir **Actualizar campos → Actualizar toda la tabla** (por ahora todas las páginas aparecen en 0).
+- [ ] Abrir `informe/ProyectoFinal_EsSalud.docx` en Word, clic derecho sobre el índice, **Actualizar campos → Actualizar toda la tabla** (por ahora todas las páginas aparecen en 0).
 - [ ] **Guardar como → PDF** con el nombre `ProyectoFinal_EsSalud.pdf`.
 
-## 4. Anexo D: acta de entrega
+### 2. Anexo D: acta de entrega
 
 - [ ] Firmar el acta (firma del equipo y firma y sello de la empresa), o dejar las líneas en blanco.
+
+### 3. Antes de exponer
+
+- [ ] Abrir https://essalud-citas.vercel.app e iniciar sesión un minuto antes de la diapositiva 14 (arranque en frío de Render Free, cerca de 50 s).
+- [ ] Recordar que Aiven opera con créditos de prueba: verificar que el servicio siga activo el día de la sustentación.
