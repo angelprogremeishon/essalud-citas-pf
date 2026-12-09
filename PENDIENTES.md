@@ -21,7 +21,7 @@ URLs: front-end https://essalud-citas.vercel.app · API https://essalud-citas.on
 
 ### 2. Anexo D: acta de entrega
 
-- [ ] Firmar el acta (firma del equipo y firma y sello de la empresa), o dejar las líneas en blanco.
+- [x] Líneas de firma retiradas del acta (la rúbrica no las exige).
 
 ### 3. Antes de exponer
 
