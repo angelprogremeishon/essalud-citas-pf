@@ -1,0 +1,71 @@
+Resultado de pruebas E2E de interfaz (Playwright + Chrome, 1366x768)
+Fecha: 2026-12-03T07:08:45.131Z   Sufijo de datos: 65FK
+Frontend: http://localhost:4200   Backend: http://localhost:8080
+------------------------------------------------------------------------------------------
+01. [PASS] CUS-01 Login: credenciales invalidas muestra error
+02. [PASS] CUS-01 Login: pantalla de login vacia validada
+03. [PASS] Guard: ruta protegida sin sesion redirige a /login
+04. [PASS] CUS-01 Login admin y menu por rol
+05. [PASS] CUS-01 Login admision01 y menu por rol
+06. [PASS] CUS-01 Login programador01 y menu por rol
+07. [PASS] CUS-01 Login medico01 y menu por rol
+08. [PASS] CUS-01 Login jefe01 y menu por rol
+09. [PASS] CUS-01 Login asegurado01 y menu por rol
+10. [PASS] Guard de rol: ASEGURADO en /reportes redirige a /dashboard
+11. [PASS] Guard de rol: ASEGURADO en /especialidades redirige
+12. [PASS] API 403: ASEGURADO llamando POST /api/especialidades
+13. [PASS] CUS-02 Especialidades: listado
+14. [PASS] CUS-02 Especialidades: validacion en formulario (nombre corto)
+15. [PASS] CUS-02 Especialidades: crear
+16. [PASS] CUS-02 Especialidades: editar
+17. [PASS] CUS-02 Especialidades: desactivar (logico)
+18. [PASS] CUS-02 Medicos: listado
+19. [PASS] CUS-02 Medicos: validacion en formulario (CMP invalido)
+20. [PASS] CUS-02 Medicos: crear
+21. [PASS] CUS-02 Medicos: CMP duplicado rechazado (409 mostrado al usuario)
+22. [PASS] CUS-02 Medicos: desactivar medico creado
+23. [PASS] CUS-03 Agenda: listado de agendas
+24. [PASS] CUS-03 Agenda: validacion (fecha pasada y campos vacios)
+25. [PASS] CUS-03 Agenda: crear y publicar agenda de Medicina General
+26. [PASS] CUS-03 Agenda: crear y publicar agenda de Cardiología
+27. [PASS] CUS-03 Agenda: crear y publicar agenda de Traumatología
+28. [PASS] CUS-13 Cupo adicional: jefe de servicio agrega cupo
+29. [PASS] CUS-04 Acreditacion: documento VIGENTE (40125987)
+30. [PASS] CUS-04 Acreditacion: documento NO_VIGENTE (43698521)
+31. [PASS] CUS-04 Acreditacion: documento inexistente (404)
+32. [PASS] CUS-04 Acreditacion: formato invalido
+33. [PASS] CUS-05/06 Registrar cita: asegurado NO_VIGENTE bloquea el flujo
+34. [PASS] CUS-05/06/07 Registrar cita (ADMISION, 40125987, Traumatologia) hasta constancia
+35. [PASS] CUS-12 (preparacion) registrar cita de Medicina General para 40125987
+36. [PASS] CUS-07 Citas: lista filtrada por documento muestra la cita
+37. [PASS] CUS-07/11 Detalle de cita con constancia y notificaciones
+38. [PASS] CUS-08 Reprogramar cita desde el detalle
+39. [PASS] CUS-11 Notificacion de REPROGRAMACION visible en el detalle
+40. [PASS] CUS-09 Anular: validacion de motivo corto
+41. [PASS] CUS-09 Anular cita con motivo valido
+42. [PASS] CUS-09 Citas anuladas no ofrecen Reprogramar/Anular
+43. [PASS] CUS-05/06/07 Registrar cita (ASEGURADO, Cardiologia, canal WEB) hasta constancia
+44. [PASS] CUS-07 Mis citas (ASEGURADO) lista solo citas propias
+45. [PASS] CUS-11 Notificaciones del asegurado
+46. [PASS] CUS-10 Lista de espera: validacion
+47. [PASS] CUS-10 Lista de espera: registrar solicitud (Pediatria)
+48. [PASS] CUS-10 Lista de espera: cancelar solicitud
+49. [PASS] CUS-10 Lista de espera: ASEGURADO registra su propia solicitud
+50. [PASS] CUS-15 Reclamo: validacion de descripcion corta
+51. [PASS] CUS-15 Reclamo: ASEGURADO crea reclamo
+52. [PASS] CUS-15 Reclamo: ADMISION responde
+53. [PASS] CUS-15 Reclamo: ASEGURADO ve la respuesta
+54. [PASS] CUS-09 ASEGURADO anula su propia cita
+55. [PASS] CUS-12 Atencion: medico ve citas pendientes de la fecha
+56. [PASS] CUS-12 Atencion: validacion CIE-10 invalido
+57. [PASS] CUS-12 Atencion: registrar atencion (asistio, CIE-10 J00)
+58. [PASS] CUS-12 Cita queda ATENDIDA (admision verifica en lista)
+59. [PASS] CUS-14 Reportes: indicadores y graficos (jefe)
+60. [PASS] API Swagger UI: documentacion visible
+61. [PASS] API Swagger UI: ejecutar POST /api/auth/login
+62. [PASS] API Swagger UI: Authorize con JWT y ejecutar GET /api/especialidades
+63. [PASS] Consola del navegador sin errores de JavaScript inesperados
+------------------------------------------------------------------------------------------
+TOTAL: 63   PASS: 63   FAIL: 0
+Respuestas HTTP 4xx registradas en consola por flujos negativos esperados: 4
+Citas creadas: CIT-261203-0014 (anulada), CIT-261203-0015 (atendida), CIT-261203-0016 (anulada)

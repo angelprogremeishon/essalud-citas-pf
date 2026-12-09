@@ -1,0 +1,18 @@
+# Build output and dependencies
+node_modules/
+target/
+dist/
+.angular/
+out-tsc/
+
+# Document generator scratch folders
+informe/work/
+presentacion/work/
+
+# Local / IDE
+.env
+*.log
+.idea/
+.vscode/
+*.iml
+~$*

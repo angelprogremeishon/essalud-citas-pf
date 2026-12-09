@@ -1,0 +1,53 @@
+@use '@angular/material' as mat;
+
+$essalud-primary: (
+  50: #e3f0fa, 100: #b9d9f2, 200: #8bc0ea, 300: #5ba6e1, 400: #3693da,
+  500: #0a80d3, 600: #0773c4, 700: #0063b1, 800: #0053a0, 900: #003a82,
+  contrast: (50: #000, 100: #000, 200: #000, 300: #000, 400: #fff, 500: #fff,
+    600: #fff, 700: #fff, 800: #fff, 900: #fff),
+);
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+  --essalud-blue: #0063b1;
+  --essalud-blue-dark: #003a82;
+  --essalud-green: #78be20;
+  --essalud-bg: #f3f6fa;
+}
+
+html, body { height: 100%; }
+body { margin: 0; background: var(--essalud-bg); font-family: Roboto, 'Helvetica Neue', sans-serif; }
+
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+  h1 { margin: 0; font-size: 1.6rem; color: var(--essalud-blue-dark); font-weight: 500; }
+  p.subtitle { margin: 4px 0 0; color: #5b6b7b; }
+}
+.card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 40, 90, .12); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.full-width { width: 100%; }
+.table-wrap { overflow-x: auto; }
+table.mat-mdc-table { width: 100%; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.empty, .loading { text-align: center; color: #5b6b7b; padding: 32px 16px;
+  mat-icon { font-size: 40px; height: 40px; width: 40px; opacity: .5; }
+}
+.error-text { color: #b3261e; }
+
+@media print {
+  .no-print, mat-toolbar, mat-sidenav, .mat-mdc-snack-bar-container { display: none !important; }
+  body { background: #fff; }
+  mat-sidenav-content { margin-left: 0 !important; }
+  .page { padding: 0; max-width: none; }
+  .card { box-shadow: none; border: 1px solid #999; }
+}

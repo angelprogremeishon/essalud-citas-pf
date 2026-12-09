@@ -1,0 +1,55 @@
+PASS [401 vs 401] CUS-01 login bad password -> 401 
+PASS [401 vs 401] No token -> 401 
+PASS [200 vs 200] CUS-01 login admin 
+PASS [200 vs 200] CUS-01 login admision01 
+PASS [200 vs 200] CUS-01 login programador01 
+PASS [200 vs 200] CUS-01 login medico01 
+PASS [200 vs 200] CUS-01 login jefe01 
+PASS [200 vs 200] CUS-01 login asegurado01 
+PASS [200 vs 200] GET /auth/me asegurado 
+   asegurado01 documento: 45871236
+PASS [200 vs 200] CUS-02 list especialidades 
+PASS [201 vs 201] CUS-02 create especialidad 
+PASS [403 vs 403] CUS-02 create especialidad wrong role -> 403 
+PASS [400 vs 400] CUS-02 create medico invalid -> 400 
+   fieldErrors: {'idEspecialidad': 'es obligatorio', 'apellidos': 'es obligatorio', 'idCentro': 'es obligatorio', 'cmp': 'es obligatorio', 'nombres': 'es obligatorio'}
+PASS [201 vs 201] CUS-02 create medico 
+PASS [409 vs 409] CUS-02 duplicate CMP -> 409 
+PASS [200 vs 200] CUS-02 update medico 
+PASS [200 vs 200] CUS-03 list consultorios 
+PASS [201 vs 201] CUS-03 create agenda 
+   cuposTotales: 4
+PASS [409 vs 409] CUS-03 duplicate agenda -> 409 
+PASS [409 vs 409] CUS-03 past date -> 409/400 
+PASS [200 vs 200] CUS-03 publish agenda 
+PASS [201 vs 201] CUS-13 cupo adicional 
+PASS [200 vs 200] CUS-04 acreditacion vigente 
+PASS [404 vs 404] CUS-04 unknown doc -> 404 
+PASS [200 vs 200] CUS-05 disponibilidad 
+   cupos libres: 5
+PASS [201 vs 201] CUS-06 registrar cita (asegurado) 
+PASS [409 vs 409] CUS-06 cupo ocupado -> 409 
+PASS [409 vs 409] CUS-06 misma especialidad -> 409 
+PASS [400 vs 400] CUS-06 invalid body -> 400 
+PASS [200 vs 200] CUS-07 constancia 
+PASS [200 vs 200] CUS-08 reprogramar 
+   estado: REPROGRAMADA
+PASS [200 vs 200] CUS-10 list lista espera 
+PASS [200 vs 200] Citas list admision 
+PASS [201 vs 201] CUS-10 register lista espera 
+PASS [200 vs 200] CUS-09 anular 
+PASS [200 vs 200] CUS-09/10 freed cupo assigned to waiting list 
+PASS [200 vs 200] CUS-11 notificaciones 
+   tipos: ['ANULACION', 'REPROGRAMACION', 'CONFIRMACION']
+PASS [201 vs 201] CUS-06 registrar cita (admision) 
+PASS [200 vs 200] CUS-12 pendientes medico 
+PASS [201 vs 201] CUS-12 registrar atencion 
+PASS [409 vs 409] CUS-12 duplicate -> 409 
+PASS [200 vs 200] CUS-14 reportes 
+PASS [403 vs 403] CUS-14 wrong role -> 403 
+   resumen: {"totalCitas": 8, "porEstado": {"PROGRAMADA": 4, "ANULADA": 2, "ATENDIDA": 2}, "porEspecialidad": [{"especialidad": "Cardiología", "total": 1, "atendidas": 0, "noAsistio": 0}, {"especialidad": "Dermatologia E2E", "total": 2, "atendidas": 1, "noAsistio": 0}, {"especialidad": "Dermatologia E2E 757", "
+PASS [201 vs 201] CUS-15 registrar reclamo 
+PASS [200 vs 200] CUS-15 responder reclamo 
+PASS [204 vs 204] CUS-02 logical delete medico 
+
+TOTAL: 46/46 PASS
